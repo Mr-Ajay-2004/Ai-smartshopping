@@ -21,7 +21,7 @@ router.get(
   "/google/callback",
   passport.authenticate("google", {
     session: false,
-    failureRedirect: "http://localhost:5173/login"
+    failureRedirect: "https://ai-smartshopping.onrender.com/login"
   }),
   (req, res) => {
     const token = jwt.sign(
@@ -30,7 +30,7 @@ router.get(
       { expiresIn: "7d" }
     );
 
-    res.redirect(`http://localhost:5173/google-success?token=${token}`);
+    res.redirect(`https://ai-smartshopping.onrender.com/google-success?token=${token}`);
   }
 );
 
